@@ -51,8 +51,7 @@ ENC_PASS=$(encode "$PASS")
 # Generate pip.conf for installing packages
 cat > "$PIP_CONFIG_FILE" << EOF
 [global]
-index-url = https://pypi.org/simple
-extra-index-url = https://${ENC_USER}:${ENC_PASS}@artifactory.prod.auto1.team/artifactory/api/pypi/${REPO}/simple
+index-url = https://${ENC_USER}:${ENC_PASS}@packages.prod.auto1.team/artifactory/api/pypi/pypi-proxy/simple
 timeout = 60
 
 [install]
@@ -68,7 +67,7 @@ index-servers =
     artifactory
 
 [artifactory]
-repository = https://artifactory.prod.auto1.team/artifactory/api/pypi/${REPO}
+repository = https://packages.prod.auto1.team/artifactory/api/pypi/${REPO}
 username = ${USER}
 password = ${PASS}
 EOF
@@ -78,6 +77,5 @@ chmod 600 "$PYPIRC_FILE"
 echo "✅ Configured pip: $PIP_CONFIG_FILE"
 echo "✅ Configured twine: $PYPIRC_FILE"
 echo ""
-echo "Test: pip install --dry-run findmytakeover"
-echo "Install: pip install findmytakeover"
-echo "Publish: twine upload dist/*"
+echo "Install: see the Installation section of README.md"
+echo "Publish: twine upload -r artifactory dist/*"

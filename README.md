@@ -28,9 +28,14 @@ source ~/.zshrc  # or source ~/.bashrc
 
 ### 3. Install
 
+Run this in a checkout of this repository:
+
 ```bash
-pip install findmytakeover
+pip install --no-deps --index-url "https://<user>:<token>@packages.prod.auto1.team/artifactory/api/pypi/devops-artifacts/simple" findmytakeover && \
+  pip install -r requirements.txt
 ```
+
+The first command installs the package from Pantera `devops-artifacts` only. The second installs its dependencies through Pantera `pypi-proxy`. Percent-encode `<user>` and `<token>` (`@` becomes `%40`).
 
 ## Cloud Provider Permissions
 
@@ -166,14 +171,7 @@ Dangling DNS records allow attackers to:
 
 ## Troubleshooting
 
-**Package not found:**
-```bash
-# Re-run setup
-./setup_pip.sh
-
-# Or install directly
-pip install --index-url https://artifactory.prod.auto1.team/artifactory/api/pypi/devops-artifacts/simple findmytakeover
-```
+**Package not found:** check `<user>` and `<token>` in the first install command. Both must be percent-encoded.
 
 **No cloud credentials:**
 ```bash
