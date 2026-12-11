@@ -1,5 +1,7 @@
 #!/bin/bash
 set -e
+# pip.conf, .pypirc and their backups hold the credentials: create them readable by the owner only.
+umask 077
 
 REPO="devops-artifacts"
 PIP_CONFIG_DIR="${HOME}/.config/pip"

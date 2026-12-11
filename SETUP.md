@@ -15,9 +15,8 @@ source ~/.zshrc
 # 3. Configure pip
 ./setup_pip.sh
 
-# 4. Install from this checkout (percent-encode <user> and <token>, @ becomes %40)
-pip install --no-deps --index-url "https://<user>:<token>@packages.prod.auto1.team/artifactory/api/pypi/devops-artifacts/simple" findmytakeover && \
-  pip install -r requirements.txt
+# 4. Install: dependencies through pip.conf, the package from this checkout
+pip install -r requirements.txt && pip install --no-deps .
 
 # 5. Verify
 findmytakeover --help
@@ -57,8 +56,8 @@ gcloud auth application-default login
 ## Troubleshooting
 
 ```bash
-# If package not found, check <user> and <token> in the first install command.
-# Both must be percent-encoded.
+# If a dependency is not found, re-run ./setup_pip.sh with ARTIFACTORY_USERNAME and
+# ARTIFACTORY_PASSWORD set, then install again in a checkout of this repository.
 ```
 
 ## Publishing
