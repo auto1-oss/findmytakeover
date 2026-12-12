@@ -15,8 +15,8 @@ source ~/.zshrc
 # 3. Configure pip
 ./setup_pip.sh
 
-# 4. Install
-pip install findmytakeover
+# 4. Install: dependencies through pip.conf, the package from this checkout
+pip install -r requirements.txt && pip install --no-deps .
 
 # 5. Verify
 findmytakeover --help
@@ -56,11 +56,8 @@ gcloud auth application-default login
 ## Troubleshooting
 
 ```bash
-# If package not found, re-run:
-./setup_pip.sh
-
-# Or install with full URL:
-pip install --index-url https://artifactory.prod.auto1.team/artifactory/api/pypi/devops-artifacts/simple findmytakeover
+# If a dependency is not found, re-run ./setup_pip.sh with ARTIFACTORY_USERNAME and
+# ARTIFACTORY_PASSWORD set, then install again in a checkout of this repository.
 ```
 
 ## Publishing
