@@ -28,9 +28,13 @@ source ~/.zshrc  # or source ~/.bashrc
 
 ### 3. Install
 
+Run this in a checkout of this repository:
+
 ```bash
-pip install findmytakeover
+pip install -r requirements.txt && pip install --no-deps .
 ```
+
+The first command installs the dependencies through the index that `setup_pip.sh` writes to `pip.conf`. The second installs `findmytakeover` from this checkout.
 
 ## Cloud Provider Permissions
 
@@ -166,14 +170,7 @@ Dangling DNS records allow attackers to:
 
 ## Troubleshooting
 
-**Package not found:**
-```bash
-# Re-run setup
-./setup_pip.sh
-
-# Or install directly
-pip install --index-url https://artifactory.prod.auto1.team/artifactory/api/pypi/devops-artifacts/simple findmytakeover
-```
+**Dependency not found:** re-run `./setup_pip.sh` with `ARTIFACTORY_USERNAME` and `ARTIFACTORY_PASSWORD` set, then install again in a checkout of this repository.
 
 **No cloud credentials:**
 ```bash
