@@ -98,6 +98,11 @@ class aws:
                                                             ),
                                                         ]
                                                     )
+
+                                            # Handle NS records of public zones that delegate a subdomain to Route 53 name servers
+                                            if not zone.get("Config", {}).get("PrivateZone"):
+                                                for name, value in delegation_records(zone_name, record):
+                                                    dnsdata.append([aws_account, name, value])
                             
                             zone_pbar.update(1)
                     
@@ -682,6 +687,25 @@ class aws:
                                 region_pbar.update(1)
                                 continue
 
+                    # collect the name servers of the public hosted zones, the targets of NS delegations
+                    try:
+                        client = boto3.client(
+                            "route53",
+                            aws_access_key_id=credentials["AccessKeyId"],
+                            aws_secret_access_key=credentials["SecretAccessKey"],
+                            aws_session_token=credentials["SessionToken"],
+                        )
+                        for page in client.get_paginator("list_hosted_zones").paginate():
+                            for zone in page.get("HostedZones", []):
+                                if zone.get("Config", {}).get("PrivateZone"):
+                                    continue
+                                hosted_zone = client.get_hosted_zone(Id=zone["Id"])
+                                name_servers = hosted_zone.get("DelegationSet", {}).get("NameServers", [])
+                                for value in zone_name_server_values(zone["Name"], name_servers):
+                                    infradata.append([aws_account, "route53", value])
+                    except botocore.exceptions.ClientError as e:
+                        print(f"⚠️  Could not collect Route 53 hosted zones from account {aws_account}: {e}")
+
                     # collect us-east-1 only CFDs and matching certs
                     try:
                         client = boto3.client(
@@ -770,6 +794,25 @@ def region_error_messages(aws_account, region, error):
         f"❌ Error in {region}: {str(error)[:50]}",
         f"❌ Error in region {region} in account {aws_account}, the rest of the region is not collected: {error}",
     )
+
+
+def delegation_records(zone_name, record):
+    """[name, value] pairs for an NS record that delegates a name below the zone apex to Route 53 name servers.
+
+    The value names the delegated zone and one name server, so it only matches a hosted zone with that name that is
+    served by that name server (see zone_name_server_values). Delegations to other DNS providers cannot be checked.
+    """
+    name = clean_dns(record["Name"]).lower()
+    if record["Type"] != "NS" or name == clean_dns(zone_name).lower():
+        return []
+    name_servers = [clean_dns(r["Value"]).lower() for r in record.get("ResourceRecords", [])]
+    return [[name, f"{name} NS {ns}"] for ns in name_servers if ".awsdns-" in ns]
+
+
+def zone_name_server_values(zone_name, name_servers):
+    """Values for the name servers of a hosted zone, in the form delegation_records gives a delegation to it."""
+    name = clean_dns(zone_name).lower()
+    return [f"{name} NS {clean_dns(ns).lower()}" for ns in name_servers]
 
 
 def clean_dns(dns):

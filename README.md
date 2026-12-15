@@ -93,6 +93,7 @@ Results are saved as JSON with detected vulnerabilities:
 - ELB/ALB
 - API Gateway
 - Route53
+- Route53 NS delegations of a subdomain to Route 53 name servers (covered only by a hosted zone with that name on those name servers)
 
 ### Azure
 - Storage accounts
