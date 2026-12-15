@@ -6,7 +6,7 @@ set -e
 
 REPO_NAME="devops-artifacts"
 PACKAGE_NAME="findmytakeover"
-VERSION="2.0.0"
+VERSION="2.0.1"
 ARTIFACTORY_URL="https://packages.prod.auto1.team/artifactory"
 # Correct PyPI upload URL for Artifactory
 PYPI_URL="${ARTIFACTORY_URL}/api/pypi/${REPO_NAME}"

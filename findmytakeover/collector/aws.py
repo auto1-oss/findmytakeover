@@ -676,7 +676,9 @@ class aws:
                                 region_pbar.update(1)
 
                             except botocore.exceptions.ClientError as e:
-                                region_pbar.set_postfix_str(f"❌ Error in {r}: {str(e)[:50]}")
+                                postfix, line = region_error_messages(aws_account, r, e)
+                                region_pbar.set_postfix_str(postfix)
+                                print(line)
                                 region_pbar.update(1)
                                 continue
 
@@ -752,6 +754,22 @@ class aws:
                     account_pbar.update(1)
         
         return infradata
+
+
+def region_error_messages(aws_account, region, error):
+    """Progress bar text and log line for an AWS error that ends the collection in a region.
+
+    A service control policy that denies the region is reported as a skipped region, not as an error.
+    """
+    if "explicit deny in a service control policy" in str(error):
+        return (
+            f"⏭️ Skipped {region}: denied by a service control policy",
+            f"⏭️  Skipped region {region} in account {aws_account}, the rest of the region is not collected: {error}",
+        )
+    return (
+        f"❌ Error in {region}: {str(error)[:50]}",
+        f"❌ Error in region {region} in account {aws_account}, the rest of the region is not collected: {error}",
+    )
 
 
 def clean_dns(dns):
