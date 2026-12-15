@@ -1,6 +1,6 @@
 """findmytakeover - A tool to find subdomain takeover vulnerabilities."""
 
-__version__ = "2.0.1"
+__version__ = "2.1.0"
 __author__ = "Original Authors"
 __license__ = "GPL-3.0"
 
