@@ -6,35 +6,13 @@ findmytakeover scans DNS zones and cloud infrastructure to find DNS records poin
 
 ## Installation
 
-### 1. Setup Authentication
-
-Add to `~/.zshrc` or `~/.bashrc`:
-
-```bash
-export ARTIFACTORY_USERNAME="your-username"
-export ARTIFACTORY_PASSWORD="your-access-token"
-```
-
-Then reload:
-```bash
-source ~/.zshrc  # or source ~/.bashrc
-```
-
-### 2. Configure pip
-
-```bash
-./setup_pip.sh
-```
-
-### 3. Install
-
 Run this in a checkout of this repository:
 
 ```bash
 pip install -r requirements.txt && pip install --no-deps .
 ```
 
-The first command installs the dependencies through the index that `setup_pip.sh` writes to `pip.conf`. The second installs `findmytakeover` from this checkout.
+The first command installs the dependencies, the second installs `findmytakeover` from this checkout.
 
 ## Cloud Provider Permissions
 
@@ -131,13 +109,6 @@ Results are saved as JSON with detected vulnerabilities:
 - Cloud Run
 - App Engine
 
-## Publishing
-
-```bash
-export ARTIFACTORY_ACCESS_TOKEN="your-token"
-./publish.sh
-```
-
 ## Development
 
 ```bash
@@ -169,8 +140,6 @@ Dangling DNS records allow attackers to:
 - Access to DNS zones in your cloud accounts
 
 ## Troubleshooting
-
-**Dependency not found:** re-run `./setup_pip.sh` with `ARTIFACTORY_USERNAME` and `ARTIFACTORY_PASSWORD` set, then install again in a checkout of this repository.
 
 **No cloud credentials:**
 ```bash
